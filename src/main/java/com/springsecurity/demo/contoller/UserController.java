@@ -21,4 +21,14 @@ public class UserController {
         return userService.register(user) ;
 
     }
+    @PostMapping("/login")
+    public String login(@RequestBody Users user)
+    {
+           
+
+        // using the service layer to verify
+
+        return userService.verify(user);
+        
+    }
 }
