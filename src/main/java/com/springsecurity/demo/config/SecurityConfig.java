@@ -21,6 +21,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -29,6 +30,9 @@ public class SecurityConfig {
     @Autowired
     private  UserDetailsService userDetailsService;
 
+    @Autowired
+    private JWTFilter jwtFilter;
+    
     // SecurityConfig(UserDetailsService userDetailsService) {
     //     this.userDetailsService = userDetailsService;
     // }
@@ -60,8 +64,9 @@ public class SecurityConfig {
         // how to make the http stateless
         .sessionManagement(session-> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         
-           
-        
+           // basically means before using the UPAF filter use the JWTFilter
+
+        .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
       
 
         // this is what implements the security build
